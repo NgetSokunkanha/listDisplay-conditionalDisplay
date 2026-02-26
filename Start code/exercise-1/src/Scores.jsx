@@ -1,4 +1,9 @@
 function Scores(props) {
+  const scores = props.courseResults.map(s => s.score);
+  const avg = scores.reduce((a, b) => a + b) / scores.length;
+  const min = Math.min(...scores);
+  const max = Math.max(...scores);
+
   return (
     <div className="scores">
       <h1>{props.courseName}</h1>
@@ -24,7 +29,13 @@ function Scores(props) {
           ))}
         </tbody>
       </table>
+      <div className="statistic">
+        <p>Average: {avg.toFixed(0)}</p>
+        <p>Min: {min}</p>
+        <p>Max: {max}</p>
+      </div>
     </div>
+
   );
 }
 
